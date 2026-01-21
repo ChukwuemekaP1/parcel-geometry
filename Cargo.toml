@@ -1,0 +1,26 @@
+[package]
+name = "parcel-geometry"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+rstar = "0.12"
+clap = { version = "4.4", features = ["derive"] }
+napi = { version = "2.12", features = ["serde-json"], optional = true }
+napi-derive = { version = "2.12", optional = true }
+
+[features]
+default = []
+ffi = ["dep:napi", "dep:napi-derive"]
+
+[dev-dependencies]
+criterion = "0.5"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[[bench]]
+name = "spatial_query"
+harness = false
